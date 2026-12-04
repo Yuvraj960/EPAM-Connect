@@ -1,78 +1,46 @@
-# EPAM Connect
+🚀 **Introducing EPAM Connect – Your Pre-Joining Community!**
 
-> **Connect before you join. Grow together.**
+Hey everyone! 👋
 
-An independent, student-driven onboarding and networking portal for students selected for EPAM Systems across joining locations (**Hyderabad – Sattva**, **Hyderabad – Gowra**, **Coimbatore**, and **Chennai**).
+Since many of us are about to begin our journey at EPAM Systems across different locations, I thought it would be great to have a common platform where we can connect, network, share information, and help each other before joining.
 
-> **Disclaimer:** EPAM Connect is an independent community project and is **not** an official EPAM Systems platform.
+So, I've built **EPAM Connect** – a student-driven, open-source community platform to bring all of us together! ❤️
 
----
+🌐 **Explore the platform:** [INSERT WEBSITE LINK]
 
-## Key Features
+### ✨ What can you do here?
+- 🤝 Connect with fellow students joining the same location.
+- 📍 Find your joining-location buddies (Hyderabad Sattva, Hyderabad Gowra, Coimbatore & Chennai).
+- 🏠 Connect with potential roommates and discuss accommodation.
+- 🚆 Find people travelling to the same city.
+- 💬 Network, discuss, and help each other.
+- 📚 Contribute useful city guides, commute information, and other resources.
 
-- **Privacy-First Student Directory:** Registered students are hidden by default (`isShared: false`).
-- **Give-to-Get Directory Lock (Backend-Enforced):** Students must share their joining date, office location, and explicit contact consent before unlocking location directories. Unselected contact fields (`email`, `phoneNumber`, `linkedinUrl`) and `passwordHash` are never returned by the API.
-- **Role Separation (Student & Admin Superuser):**
-  - **Students:** Manage profile, control per-field contact visibility, withdraw joining info, block/report users, join discussions, and find roommates.
-  - **Admin Superuser:** Bootstrapped via `ADMIN_EMAIL` & `ADMIN_PASSWORD` environment variables; views all students across all locations (including unshared profiles), manages reports, suspends/removes accounts, publishes announcements, and manages locations.
-- **GitHub PR-Driven Student Help:** Initially displays the *Coming Soon! Contribute via GitHub* callout (configured via `VITE_GITHUB_REPO_URL`), backed by `content/resources/*.md` Markdown guides (see [CONTRIBUTING.md](CONTRIBUTING.md)).
-- **Community & Roommate Finder:** Location-filtered discussion board with upvotes/replies, opt-in roommate matching with consent projection, and in-app notifications.
+### ⚠️ A few important things before you get started!
 
----
+**1. Privacy & Data Transparency**
+The platform currently does not require authentication to access its information. Data shared on the website may be publicly visible to anyone with access to the link. Please be mindful of what you submit. Do not share sensitive personal information, passwords, identity documents, or anything you wouldn't want publicly accessible.
 
-## Tech Stack
+**2. Independent Community Project**
+This is an independently developed, student-driven, open-source initiative. It is NOT officially affiliated with, endorsed by, or operated by EPAM Systems. It is created purely to help fellow students connect.
 
-- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, Lucide Icons (`client/`)
-- **Backend:** Node.js, Express, TypeScript, Mongoose, Zod, `bcryptjs`, JWT `HttpOnly` cookies (`server/`)
-- **Shared Validation:** `@epam-connect/shared` (`shared/`)
-- **Deployment Target:** 100% Free Tier on **Vercel** (Frontend + `/api` Serverless Function) + **MongoDB Atlas M0**
+**3. Networking Purpose Only**
+The platform is intended strictly for networking, peer connections, and information sharing. Please don't use it for spam, unsolicited promotions, advertising, harassment, or any unrelated activities.
 
----
+**4. Respect Everyone's Privacy**
+Please do not scrape, copy, download in bulk, redistribute, misuse, or exploit anyone's personal information available on the platform. Respect everyone's privacy and use shared contact details responsibly.
 
-## Local Development
+**5. Free-Tier Hosting**
+The platform currently runs on free-tier infrastructure. You might occasionally experience slower loading, temporary downtime, or service limitations. Please be patient if something takes a little longer. I'm working on keeping things smooth!
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` and fill in `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
-   - For local MongoDB via Docker:
-     ```bash
-     docker compose up -d
-     ```
-     and set `MONGODB_URI=mongodb://127.0.0.1:27017/epam_connect`.
-3. **Run dev servers (API on `:5000`, Web on `:5173`):**
-   ```bash
-   npm run dev
-   ```
-4. **Run tests, typecheck, and production build:**
-   ```bash
-   npm run typecheck
-   npm test
-   npm run build
-   ```
+**6. Community Contributions**
+This is a community-driven project. Suggestions, bug reports, and improvements are always welcome. You can contribute through GitHub Pull Requests and help make the platform better for everyone.
 
----
+### ❤️ One small request
+Let's keep this platform useful, respectful, and welcoming. The idea is simple: **we're all starting a new journey, so why not start building connections before Day 1?**
 
-## Free Deployment Guide (Vercel + MongoDB Atlas Free Tier)
+Feel free to explore, share it with your fellow selected students, and help grow the community!
 
-1. **Create a Free MongoDB Atlas M0 Cluster:**
-   - Sign in to [MongoDB Atlas](https://www.mongodb.com/atlas) and create a **Free M0** cluster.
-   - Create a database user and copy the connection string (`mongodb+srv://...`).
-   - Under **Network Access**, allow `0.0.0.0/0` (required for Vercel serverless dynamic IPs).
-2. **Deploy to Vercel (Free Hobby Tier):**
-   - Push this repository to GitHub and import it in [Vercel](https://vercel.com).
-   - **Important:** Keep **Root Directory** set to the repository root (`./` or empty — do **not** set it to `server` or `client`) and **Framework Preset** as `Other`.
-   - Vercel automatically reads root `vercel.json` (`buildCommand: npm run vercel-build`, `outputDirectory: client/dist`, and `/api/(.*)` routed to `api/index.ts`).
-3. **Set Environment Variables in Vercel Project Settings:**
-   - `NODE_ENV` = `production`
-   - `MONGODB_URI` = your MongoDB Atlas M0 connection string
-   - `JWT_SECRET` = a 64-character random hex secret
-   - `APP_URL` = `https://your-app.vercel.app`
-   - `ADMIN_EMAIL` = your superuser admin email
-   - `ADMIN_PASSWORD` = a strong unique admin password
-   - `ADMIN_FULL_NAME` = `EPAM Connect Admin`
-   - `VITE_GITHUB_REPO_URL` = your GitHub repository URL
-   - *(Optional, for real email delivery)* `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` (e.g., Brevo free SMTP tier or Gmail App Password).
-4. **Deploy!** The database automatically seeds the 4 initial locations and your env-configured Admin account on first request.
+**Connect. Collaborate. Grow Together. 🚀**
+
+*Built by a student, for the community.*
