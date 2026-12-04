@@ -19,11 +19,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshAuth = useCallback(async () => {
     try {
-      const data = await apiRequest<{ user: UserProfile; joining: JoiningDetails | null }>(
+      const data = await apiRequest<{ user: UserProfile | null; joining: JoiningDetails | null }>(
         '/api/auth/me'
       );
-      setUser(data.user);
-      setJoining(data.joining);
+      setUser(data.user ?? null);
+      setJoining(data.joining ?? null);
     } catch {
       setUser(null);
       setJoining(null);

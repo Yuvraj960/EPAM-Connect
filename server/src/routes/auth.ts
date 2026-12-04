@@ -18,7 +18,7 @@ import {
 } from '../utils/auth.js';
 import { toJoiningDto, toOwnUserDto } from '../utils/dto.js';
 import { sendPasswordResetEmail, sendVerificationEmail } from '../services/email.js';
-import { authenticate, type AuthenticatedRequest } from '../middleware/auth.js';
+import { optionalAuth, type AuthenticatedRequest } from '../middleware/auth.js';
 import { authRateLimiter } from '../middleware/rateLimit.js';
 import { AppError } from '../middleware/error.js';
 import { getEnv } from '../config/env.js';
@@ -248,11 +248,21 @@ router.post('/reset-password', authRateLimiter, async (req, res, next) => {
   }
 });
 
-router.get('/me', authenticate, async (req: AuthenticatedRequest, res, next) => {
+router.get('/me', optionalAuth, async (req: AuthenticatedRequest, res, next) => {
   try {
-    const user = req.authUser!;
+    const user = req.authUser;
+    if (!user) {
+      res.json({
+        authenticated: false,
+        user: null,
+        joining: null,
+      });
+      return;
+    }
+
     const joining = await JoiningInformation.findOne({ userId: user._id });
     res.json({
+      authenticated: true,
       user: toOwnUserDto(user),
       joining: toJoiningDto(joining),
     });
