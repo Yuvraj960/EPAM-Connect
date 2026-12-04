@@ -42,8 +42,8 @@ export async function seedDefaults(): Promise<void> {
     env.adminPassword !== 'ReplaceWithAStrongAdminPassword123!'
   ) {
     const existing = await User.findOne({ email: env.adminEmail }).select('+passwordHash');
-    const passwordHash = await bcrypt.hash(env.adminPassword, 12);
     if (!existing) {
+      const passwordHash = await bcrypt.hash(env.adminPassword, 12);
       await User.create({
         fullName: env.adminFullName,
         email: env.adminEmail,
@@ -56,6 +56,7 @@ export async function seedDefaults(): Promise<void> {
         joiningBatch: '2027',
       });
     } else if (existing.role !== 'admin') {
+      const passwordHash = await bcrypt.hash(env.adminPassword, 12);
       existing.role = 'admin';
       existing.emailVerified = true;
       existing.passwordHash = passwordHash;
@@ -89,10 +90,17 @@ export async function ensureDatabaseReady(uriOverride?: string): Promise<typeof 
   }
 
   if (!cache.promise) {
-    cache.promise = mongoose.connect(uri, {
-      bufferCommands: false,
-      maxPoolSize: 10,
-    });
+    cache.promise = mongoose
+      .connect(uri, {
+        bufferCommands: false,
+        maxPoolSize: 10,
+        serverSelectionTimeoutMS: 5000,
+        connectTimeoutMS: 5000,
+      })
+      .catch((err) => {
+        cache.promise = null;
+        throw err;
+      });
   }
 
   cache.conn = await cache.promise;

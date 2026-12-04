@@ -63,7 +63,8 @@ An independent, student-driven onboarding and networking portal for students sel
    - Under **Network Access**, allow `0.0.0.0/0` (required for Vercel serverless dynamic IPs).
 2. **Deploy to Vercel (Free Hobby Tier):**
    - Push this repository to GitHub and import it in [Vercel](https://vercel.com).
-   - Vercel automatically reads `vercel.json` (`buildCommand: npm run vercel-build`, `outputDirectory: client/dist`, and `/api/(.*)` routed to `api/index.ts`).
+   - **Important:** Keep **Root Directory** set to the repository root (`./` or empty — do **not** set it to `server` or `client`) and **Framework Preset** as `Other`.
+   - Vercel automatically reads root `vercel.json` (`buildCommand: npm run vercel-build`, `outputDirectory: client/dist`, and `/api/(.*)` routed to `api/index.ts`).
 3. **Set Environment Variables in Vercel Project Settings:**
    - `NODE_ENV` = `production`
    - `MONGODB_URI` = your MongoDB Atlas M0 connection string

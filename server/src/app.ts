@@ -43,8 +43,21 @@ export function createApp() {
   app.use(cookieParser());
   app.use('/api', apiRateLimiter);
 
-  app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'epam-connect-api' });
+  app.get('/api/health', async (_req, res) => {
+    const hasMongoUri = Boolean(process.env.MONGODB_URI);
+    let dbError: string | null = null;
+    try {
+      await ensureDatabaseReady();
+    } catch (err) {
+      dbError = err instanceof Error ? err.message : 'Database connection error';
+    }
+    res.status(dbError ? 503 : 200).json({
+      status: dbError ? 'degraded' : 'ok',
+      service: 'epam-connect-api',
+      hasMongoUri,
+      dbConnected: !dbError,
+      ...(dbError ? { dbError } : {}),
+    });
   });
 
   app.use('/api/auth', authRoutes);
