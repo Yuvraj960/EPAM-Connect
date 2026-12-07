@@ -1,4 +1,4 @@
-🚀 **Introducing EPAM Connect – Your Pre-Joining Community!**
+# 🚀 **Introducing EPAM Connect – Your Pre-Joining Community!**
 
 Hey everyone! 👋
 
@@ -6,7 +6,7 @@ Since many of us are about to begin our journey at EPAM Systems across different
 
 So, I've built **EPAM Connect** – a student-driven, open-source community platform to bring all of us together! ❤️
 
-🌐 **Explore the platform:** [INSERT WEBSITE LINK]
+🌐 **Explore the platform:** https://epam-connect.vercel.app/
 
 ### ✨ What can you do here?
 - 🤝 Connect with fellow students joining the same location.
