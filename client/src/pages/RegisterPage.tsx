@@ -4,6 +4,7 @@ import { CheckCircle2, Eye, EyeOff, Mail } from 'lucide-react';
 import { registerSchema } from '@epam-connect/shared';
 import { ApiError, apiRequest, type JoiningDetails, type UserProfile } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { OfferLetterFields } from '../components/OfferLetterFields';
 
 export function RegisterPage() {
   const { setAuthState } = useAuth();
@@ -15,6 +16,8 @@ export function RegisterPage() {
     linkedinUrl: '',
     collegeName: '',
     joiningBatch: '2027',
+    hasReceivedOfferLetter: null as boolean | null,
+    offerRole: '',
     password: '',
     confirmPassword: '',
     acceptedTerms: false,
@@ -193,6 +196,15 @@ export function RegisterPage() {
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
+
+          <OfferLetterFields
+            hasReceivedOfferLetter={form.hasReceivedOfferLetter}
+            offerRole={form.offerRole}
+            namePrefix="register-offer"
+            onChange={({ hasReceivedOfferLetter, offerRole }) =>
+              setForm({ ...form, hasReceivedOfferLetter, offerRole })
+            }
+          />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>

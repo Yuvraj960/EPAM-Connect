@@ -24,6 +24,7 @@ async function createStudentAgent(name: string, email: string, phone: string) {
       phoneNumber: phone,
       linkedinUrl: `https://www.linkedin.com/in/${email.split('@')[0]}`,
       collegeName: 'VIT Vellore',
+      hasReceivedOfferLetter: false,
       password: 'StrongPass@2027',
       confirmPassword: 'StrongPass@2027',
       acceptedTerms: true,

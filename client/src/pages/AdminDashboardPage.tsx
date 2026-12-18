@@ -21,6 +21,8 @@ interface AdminStudent {
   linkedinUrl: string;
   collegeName: string;
   role: 'student' | 'admin';
+  hasReceivedOfferLetter: boolean;
+  offerRole: string;
   emailVerified: boolean;
   isProfileHidden: boolean;
   isSuspended: boolean;
@@ -303,6 +305,12 @@ export function AdminDashboardPage() {
                       </p>
                       <p className="text-slate-500">
                         {s.collegeName} • Batch {s.joiningBatch}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-medium text-slate-600">
+                        Offer Letter:{' '}
+                        {s.hasReceivedOfferLetter
+                          ? `Yes${s.offerRole ? ` (${s.offerRole})` : ''}`
+                          : 'No'}
                       </p>
                     </td>
                     <td className="px-4 py-3 space-y-0.5 text-slate-700">

@@ -35,6 +35,8 @@ router.put('/me', async (req: AuthenticatedRequest, res, next) => {
     user.linkedinUrl = parsed.linkedinUrl;
     user.collegeName = parsed.collegeName;
     user.avatarUrl = parsed.avatarUrl;
+    user.hasReceivedOfferLetter = parsed.hasReceivedOfferLetter;
+    user.offerRole = parsed.hasReceivedOfferLetter ? parsed.offerRole : '';
     await user.save();
 
     res.json({ user: toOwnUserDto(user) });

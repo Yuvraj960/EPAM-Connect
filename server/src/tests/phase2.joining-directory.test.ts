@@ -18,6 +18,8 @@ async function createVerifiedAgent(opts: {
   phoneNumber: string;
   collegeName: string;
   linkedinUrl?: string;
+  hasReceivedOfferLetter?: boolean;
+  offerRole?: string;
 }) {
   const agent = request.agent(app);
   const regRes = await agent
@@ -28,6 +30,8 @@ async function createVerifiedAgent(opts: {
       phoneNumber: opts.phoneNumber,
       linkedinUrl: opts.linkedinUrl ?? '',
       collegeName: opts.collegeName,
+      hasReceivedOfferLetter: opts.hasReceivedOfferLetter ?? false,
+      offerRole: opts.offerRole ?? '',
       password: 'StrongPass@2027',
       confirmPassword: 'StrongPass@2027',
       acceptedTerms: true,
@@ -100,6 +104,8 @@ describe('Phase 2 — Joining Information, Directory Lock, Privacy Projection & 
       phoneNumber: '9876500002',
       collegeName: 'DAIICT',
       linkedinUrl: 'https://www.linkedin.com/in/bob-patel',
+      hasReceivedOfferLetter: true,
+      offerRole: 'Junior Software Test Automation Engineer',
     });
 
     // Reject if no contact method is selected
@@ -155,6 +161,10 @@ describe('Phase 2 — Joining Information, Directory Lock, Privacy Projection & 
     expect(chennaiRes.headers['x-robots-tag']).toBe('noindex, nofollow');
     expect(chennaiRes.body.students).toHaveLength(1);
     expect(chennaiRes.body.students[0].fullName).toBe('Bob Patel');
+    expect(chennaiRes.body.students[0].hasReceivedOfferLetter).toBe(true);
+    expect(chennaiRes.body.students[0].offerRole).toBe(
+      'Junior Software Test Automation Engineer'
+    );
     // Strict projection check: ONLY email is present
     expect(chennaiRes.body.students[0].contacts).toEqual({
       email: 'bob@college.edu',

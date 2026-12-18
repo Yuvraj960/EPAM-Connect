@@ -1,7 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { LandingPage } from '../pages/LandingPage';
+import { RegisterPage } from '../pages/RegisterPage';
 import { AuthProvider } from '../context/AuthContext';
 
 describe('Phase 1 Client — Landing Page & Auth Shell', () => {
@@ -45,5 +46,26 @@ describe('Phase 1 Client — Landing Page & Auth Shell', () => {
     expect(screen.getByText(/Starting your EPAM journey soon\?/i)).toBeInTheDocument();
     expect(screen.getByText(/Connect before you join\. Grow together\./i)).toBeInTheDocument();
     expect(await screen.findByText('Hyderabad – Sattva')).toBeInTheDocument();
+  });
+
+  it('shows the two offer-letter role radio options only when Yes is selected on registration', () => {
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <RegisterPage />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText(/Have you received the Offer Letter\?/i)).toBeInTheDocument();
+    expect(screen.queryByText('Junior Software Engineer')).not.toBeInTheDocument();
+    expect(screen.queryByText('Junior Software Test Automation Engineer')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText('Yes'));
+    expect(screen.getByText('Junior Software Engineer')).toBeInTheDocument();
+    expect(screen.getByText('Junior Software Test Automation Engineer')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText('No'));
+    expect(screen.queryByText('Junior Software Engineer')).not.toBeInTheDocument();
   });
 });

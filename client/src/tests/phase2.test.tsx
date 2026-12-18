@@ -117,9 +117,22 @@ describe('Phase 2 Client — Directory Lock & Share Joining Modal', () => {
                 officeCode: 'Office location 02',
                 description: 'Gowra Palladium workspace',
               },
-              students: [],
-              colleges: ['NIT Calicut'],
-              pagination: { page: 1, limit: 12, total: 0, totalPages: 1 },
+              students: [
+                {
+                  id: 'u2',
+                  fullName: 'Bob Patel',
+                  collegeName: 'DAIICT',
+                  avatarUrl: '',
+                  joiningDate: '2027-01-15',
+                  location: 'hyderabad_gowra',
+                  joiningBatch: '2027',
+                  hasReceivedOfferLetter: true,
+                  offerRole: 'Junior Software Engineer',
+                  contacts: { linkedinUrl: 'https://www.linkedin.com/in/bob' },
+                },
+              ],
+              colleges: ['NIT Calicut', 'DAIICT'],
+              pagination: { page: 1, limit: 12, total: 1, totalPages: 1 },
             }),
             { status: 200 }
           );
@@ -142,5 +155,6 @@ describe('Phase 2 Client — Directory Lock & Share Joining Modal', () => {
     expect(screen.getByText('Joining Date (To)')).toBeInTheDocument();
     expect(screen.getByText('Sort By')).toBeInTheDocument();
     expect(screen.getByText('Search by Name')).toBeInTheDocument();
+    expect(screen.getByText(/Offer Letter: Yes • Junior Software Engineer/i)).toBeInTheDocument();
   });
 });

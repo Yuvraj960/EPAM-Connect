@@ -54,6 +54,12 @@ export const INITIAL_LOCATION_SLUGS = INITIAL_LOCATIONS.map((loc) => loc.slug);
 export const USER_ROLES = ['student', 'admin'] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
+export const OFFER_ROLES = [
+  'Junior Software Engineer',
+  'Junior Software Test Automation Engineer',
+] as const;
+export type OfferRole = (typeof OFFER_ROLES)[number];
+
 export const DISCUSSION_CATEGORIES = [
   'general',
   'accommodation',

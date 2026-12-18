@@ -7,6 +7,8 @@ export interface UserProfile {
   collegeName: string;
   avatarUrl: string;
   role: 'student' | 'admin';
+  hasReceivedOfferLetter: boolean;
+  offerRole: string;
   emailVerified: boolean;
   isProfileHidden: boolean;
   joiningBatch: string;

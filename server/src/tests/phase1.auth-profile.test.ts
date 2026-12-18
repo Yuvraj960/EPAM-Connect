@@ -73,6 +73,35 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
       })
       .expect(400);
 
+    // Reject missing mandatory hasReceivedOfferLetter or Yes without role
+    await request(app)
+      .post('/api/auth/register')
+      .send({
+        fullName: 'Aarav Sharma',
+        email: 'aarav@college.edu',
+        phoneNumber: '9876543210',
+        collegeName: 'PEC Chandigarh',
+        password: 'StrongPass@2027',
+        confirmPassword: 'StrongPass@2027',
+        acceptedTerms: true,
+      })
+      .expect(400);
+
+    await request(app)
+      .post('/api/auth/register')
+      .send({
+        fullName: 'Aarav Sharma',
+        email: 'aarav@college.edu',
+        phoneNumber: '9876543210',
+        collegeName: 'PEC Chandigarh',
+        hasReceivedOfferLetter: true,
+        offerRole: '',
+        password: 'StrongPass@2027',
+        confirmPassword: 'StrongPass@2027',
+        acceptedTerms: true,
+      })
+      .expect(400);
+
     // Register valid student (verification disabled by default)
     const reg = await request(app)
       .post('/api/auth/register')
@@ -82,6 +111,7 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
         phoneNumber: '9876543210',
         linkedinUrl: 'https://www.linkedin.com/in/aarav-sharma',
         collegeName: 'PEC Chandigarh',
+        hasReceivedOfferLetter: false,
         password: 'StrongPass@2027',
         confirmPassword: 'StrongPass@2027',
         acceptedTerms: true,
@@ -90,6 +120,8 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
 
     expect(reg.body.user.email).toBe('aarav@college.edu');
     expect(reg.body.user.phoneNumber).toBe('+919876543210');
+    expect(reg.body.user.hasReceivedOfferLetter).toBe(false);
+    expect(reg.body.user.offerRole).toBe('');
     expect(reg.body.requiresVerification).toBe(false);
     expect(reg.body.user.emailVerified).toBe(true);
     expect(reg.body.user.passwordHash).toBeUndefined();
@@ -102,6 +134,7 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
         email: 'aarav@college.edu',
         phoneNumber: '9876543211',
         collegeName: 'PEC Chandigarh',
+        hasReceivedOfferLetter: false,
         password: 'StrongPass@2027',
         confirmPassword: 'StrongPass@2027',
         acceptedTerms: true,
@@ -117,7 +150,7 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
     expect(loginRes.body.user.emailVerified).toBe(true);
     expect(loginRes.body.joining).toBeNull();
 
-    // Update profile & hide profile
+    // Update profile including Offer Letter Yes + Role
     const updateRes = await agent
       .put('/api/users/me')
       .send({
@@ -126,9 +159,13 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
         linkedinUrl: 'https://linkedin.com/in/aarav-k-sharma',
         collegeName: 'Punjab Engineering College',
         avatarUrl: '',
+        hasReceivedOfferLetter: true,
+        offerRole: 'Junior Software Engineer',
       })
       .expect(200);
     expect(updateRes.body.user.fullName).toBe('Aarav K. Sharma');
+    expect(updateRes.body.user.hasReceivedOfferLetter).toBe(true);
+    expect(updateRes.body.user.offerRole).toBe('Junior Software Engineer');
 
     await agent
       .patch('/api/users/me/visibility')
@@ -175,6 +212,8 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
         email: 'verify-later@college.edu',
         phoneNumber: '9876543299',
         collegeName: 'PEC Chandigarh',
+        hasReceivedOfferLetter: true,
+        offerRole: 'Junior Software Test Automation Engineer',
         password: 'StrongPass@2027',
         confirmPassword: 'StrongPass@2027',
         acceptedTerms: true,
@@ -198,5 +237,29 @@ describe('Phase 1 — Foundation, Auth, Email Verification, Admin Bootstrap & Pr
       .post('/api/auth/login')
       .send({ email: 'verify-later@college.edu', password: 'StrongPass@2027' })
       .expect(200);
+  });
+
+  it('defaults existing users without offer-letter fields to No (false)', async () => {
+    const legacy = await User.collection.insertOne({
+      fullName: 'Legacy Student',
+      email: 'legacy@college.edu',
+      phoneNumber: '+919876543288',
+      linkedinUrl: '',
+      collegeName: 'Legacy College',
+      passwordHash: 'irrelevant',
+      role: 'student',
+      emailVerified: true,
+      isProfileHidden: false,
+      isSuspended: false,
+      blockedUsers: [],
+      joiningBatch: '2027',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    const loaded = await User.findById(legacy.insertedId);
+    expect(loaded).toBeTruthy();
+    expect(loaded!.hasReceivedOfferLetter).toBe(false);
+    expect(loaded!.offerRole).toBe('');
   });
 });

@@ -35,6 +35,7 @@ router.post('/register', authRateLimiter, async (req, res, next) => {
 
     const env = getEnv();
     const passwordHash = await hashPassword(parsed.password);
+    const normalizedOfferRole = parsed.hasReceivedOfferLetter ? parsed.offerRole : '';
 
     if (!env.requireEmailVerification) {
       const user = await User.create({
@@ -44,6 +45,8 @@ router.post('/register', authRateLimiter, async (req, res, next) => {
         linkedinUrl: parsed.linkedinUrl,
         collegeName: parsed.collegeName,
         joiningBatch: parsed.joiningBatch,
+        hasReceivedOfferLetter: parsed.hasReceivedOfferLetter,
+        offerRole: normalizedOfferRole,
         passwordHash,
         role: 'student',
         emailVerified: true,
@@ -74,6 +77,8 @@ router.post('/register', authRateLimiter, async (req, res, next) => {
       linkedinUrl: parsed.linkedinUrl,
       collegeName: parsed.collegeName,
       joiningBatch: parsed.joiningBatch,
+      hasReceivedOfferLetter: parsed.hasReceivedOfferLetter,
+      offerRole: normalizedOfferRole,
       passwordHash,
       role: 'student',
       emailVerified: false,

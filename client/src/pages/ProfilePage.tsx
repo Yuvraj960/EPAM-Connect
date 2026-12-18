@@ -5,6 +5,7 @@ import { changePasswordSchema, updateProfileSchema } from '@epam-connect/shared'
 import { ApiError, apiRequest, type UserProfile } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { ShareJoiningModal } from '../components/ShareJoiningModal';
+import { OfferLetterFields } from '../components/OfferLetterFields';
 
 export function ProfilePage() {
   const { user, joining, refreshAuth, setAuthState } = useAuth();
@@ -16,6 +17,8 @@ export function ProfilePage() {
     linkedinUrl: user?.linkedinUrl || '',
     collegeName: user?.collegeName || '',
     avatarUrl: user?.avatarUrl || '',
+    hasReceivedOfferLetter: Boolean(user?.hasReceivedOfferLetter),
+    offerRole: user?.offerRole || '',
   });
   const [profileMsg, setProfileMsg] = useState('');
   const [profileErr, setProfileErr] = useState('');
@@ -40,6 +43,8 @@ export function ProfilePage() {
       linkedinUrl: user.linkedinUrl || '',
       collegeName: user.collegeName || '',
       avatarUrl: user.avatarUrl || '',
+      hasReceivedOfferLetter: Boolean(user.hasReceivedOfferLetter),
+      offerRole: user.offerRole || '',
     });
   }, [user]);
 
@@ -187,6 +192,16 @@ export function ProfilePage() {
               onChange={(e) => setProfileForm({ ...profileForm, linkedinUrl: e.target.value })}
               placeholder="https://www.linkedin.com/in/username"
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <OfferLetterFields
+              hasReceivedOfferLetter={profileForm.hasReceivedOfferLetter}
+              offerRole={profileForm.offerRole}
+              namePrefix="profile-offer"
+              onChange={({ hasReceivedOfferLetter, offerRole }) =>
+                setProfileForm({ ...profileForm, hasReceivedOfferLetter, offerRole })
+              }
             />
           </div>
           <div className="sm:col-span-2">

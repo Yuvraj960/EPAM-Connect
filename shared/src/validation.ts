@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { DISCUSSION_CATEGORIES, FOOD_PREFERENCES, ROOM_TYPES } from './locations.js';
+import {
+  DISCUSSION_CATEGORIES,
+  FOOD_PREFERENCES,
+  OFFER_ROLES,
+  ROOM_TYPES,
+  type OfferRole,
+} from './locations.js';
 
 // Accepts Indian 10-digit mobile numbers (6-9 start), +91 prefixed, or international E.164 (+[1-9]...)
 const PHONE_REGEX = /^(?:\+91[\s-]?)?[6-9]\d{9}$|^\+[1-9]\d{7,14}$/;
@@ -41,6 +47,25 @@ export const passwordSchema = z
     'Password must include uppercase, lowercase, a number, and a special character.'
   );
 
+const offerRoleField = z
+  .enum(OFFER_ROLES)
+  .or(z.literal(''))
+  .optional()
+  .default('');
+
+function validateOfferRoleRequirement(
+  data: { hasReceivedOfferLetter: boolean; offerRole?: string },
+  ctx: z.RefinementCtx
+) {
+  if (data.hasReceivedOfferLetter && !OFFER_ROLES.includes(data.offerRole as OfferRole)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'Please select your offered role.',
+      path: ['offerRole'],
+    });
+  }
+}
+
 export const registerSchema = z
   .object({
     fullName: z.string().trim().min(2, 'Full name must be at least 2 characters.').max(80),
@@ -54,15 +79,26 @@ export const registerSchema = z
       .regex(/^\d{4}$/, 'Joining batch must be a 4-digit year.')
       .optional()
       .default('2027'),
+    hasReceivedOfferLetter: z.boolean({
+      required_error: 'Please select whether you have received the offer letter.',
+      invalid_type_error: 'Please select whether you have received the offer letter.',
+    }),
+    offerRole: offerRoleField,
     password: passwordSchema,
     confirmPassword: z.string(),
     acceptedTerms: z.literal(true, {
       errorMap: () => ({ message: 'You must accept the Terms of Service and Privacy Policy.' }),
     }),
   })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match.',
-    path: ['confirmPassword'],
+  .superRefine((data, ctx) => {
+    if (data.password !== data.confirmPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Passwords do not match.',
+        path: ['confirmPassword'],
+      });
+    }
+    validateOfferRoleRequirement(data, ctx);
   });
 
 export const loginSchema = z.object({
@@ -85,20 +121,26 @@ export const resetPasswordSchema = z
     path: ['confirmPassword'],
   });
 
-export const updateProfileSchema = z.object({
-  fullName: z.string().trim().min(2, 'Full name must be at least 2 characters.').max(80),
-  phoneNumber: phoneSchema,
-  linkedinUrl: optionalLinkedinSchema,
-  collegeName: z.string().trim().min(2, 'College name is required.').max(120),
-  avatarUrl: z
-    .string()
-    .trim()
-    .optional()
-    .default('')
-    .refine((val) => val === '' || /^https?:\/\/.+/i.test(val), {
-      message: 'Avatar URL must start with http:// or https://',
-    }),
-});
+export const updateProfileSchema = z
+  .object({
+    fullName: z.string().trim().min(2, 'Full name must be at least 2 characters.').max(80),
+    phoneNumber: phoneSchema,
+    linkedinUrl: optionalLinkedinSchema,
+    collegeName: z.string().trim().min(2, 'College name is required.').max(120),
+    avatarUrl: z
+      .string()
+      .trim()
+      .optional()
+      .default('')
+      .refine((val) => val === '' || /^https?:\/\/.+/i.test(val), {
+        message: 'Avatar URL must start with http:// or https://',
+      }),
+    hasReceivedOfferLetter: z.boolean().optional().default(false),
+    offerRole: offerRoleField,
+  })
+  .superRefine((data, ctx) => {
+    validateOfferRoleRequirement(data, ctx);
+  });
 
 export const changePasswordSchema = z
   .object({

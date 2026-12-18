@@ -11,6 +11,8 @@ export function toOwnUserDto(user: IUser) {
     collegeName: user.collegeName,
     avatarUrl: user.avatarUrl || '',
     role: user.role,
+    hasReceivedOfferLetter: Boolean(user.hasReceivedOfferLetter),
+    offerRole: user.hasReceivedOfferLetter ? user.offerRole || '' : '',
     emailVerified: user.emailVerified,
     isProfileHidden: user.isProfileHidden,
     joiningBatch: user.joiningBatch,
@@ -63,6 +65,8 @@ export function toDirectoryStudentDto(student: IUser, joining: IJoiningInformati
     joiningDate: joining.joiningDate,
     location: joining.location,
     joiningBatch: joining.joiningBatch,
+    hasReceivedOfferLetter: Boolean(student.hasReceivedOfferLetter),
+    offerRole: student.hasReceivedOfferLetter ? student.offerRole || '' : '',
     contacts,
   };
 }
@@ -77,6 +81,8 @@ export function toAdminStudentDto(student: IUser, joining: IJoiningInformation |
     collegeName: student.collegeName,
     avatarUrl: student.avatarUrl || '',
     role: student.role,
+    hasReceivedOfferLetter: Boolean(student.hasReceivedOfferLetter),
+    offerRole: student.hasReceivedOfferLetter ? student.offerRole || '' : '',
     emailVerified: student.emailVerified,
     isProfileHidden: student.isProfileHidden,
     isSuspended: student.isSuspended,

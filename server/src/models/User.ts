@@ -1,5 +1,11 @@
 import mongoose, { Schema, type Document, type Model, type Types } from 'mongoose';
-import { DEFAULT_JOINING_BATCH, USER_ROLES, type UserRole } from '@epam-connect/shared';
+import {
+  DEFAULT_JOINING_BATCH,
+  OFFER_ROLES,
+  USER_ROLES,
+  type OfferRole,
+  type UserRole,
+} from '@epam-connect/shared';
 
 export interface IUser extends Document {
   _id: Types.ObjectId;
@@ -11,6 +17,8 @@ export interface IUser extends Document {
   avatarUrl: string;
   passwordHash: string;
   role: UserRole;
+  hasReceivedOfferLetter: boolean;
+  offerRole: OfferRole | '';
   emailVerified: boolean;
   verificationTokenHash?: string | null;
   verificationTokenExpires?: Date | null;
@@ -34,6 +42,8 @@ const userSchema = new Schema<IUser>(
     avatarUrl: { type: String, default: '', trim: true },
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: USER_ROLES, default: 'student', index: true },
+    hasReceivedOfferLetter: { type: Boolean, default: false },
+    offerRole: { type: String, enum: ['', ...OFFER_ROLES], default: '' },
     emailVerified: { type: Boolean, default: false },
     verificationTokenHash: { type: String, default: null, select: false },
     verificationTokenExpires: { type: Date, default: null, select: false },
